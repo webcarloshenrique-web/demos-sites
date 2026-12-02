@@ -4,32 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0a09">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 <title>Nik Lanches</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: app de pedido em coluna única (máx. 620px), chips de categoria fixos no topo, barra de carrinho fixa embaixo, folhas que sobem do rodapé. */
+/* Identidade da Nik: fundo preto do logo, vermelho do "NIK", amarelo do círculo, marrom da faixa "HAMBURGUERIA". Tema único escuro, escolhido de propósito. */
 :root{
-  --bg:#fbf8f4; --surface:#ffffff; --ink:#1e1a17; --muted:#6f655d; --line:#ece4da;
-  --ketchup:#d8342a; --ketchup-ink:#ffffff; --mustard:#f4b324; --mustard-ink:#3a2a00;
-  --soft-red:#fde8e4; --soft-yel:#fff3d1; --soft-grn:#e5f3e4; --soft-pur:#efe6f7; --soft-brn:#f3e8dc; --soft-blu:#e3eff8;
-  --ok:#1f8a4c; --shadow:0 10px 30px rgba(60,30,10,.12);
-  --f-display:"Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --bg:#0d0a09; --surface:#1a1412; --ink:#fff6e6; --muted:#c2b3a3; --line:#2f2521;
+  --ketchup:#d7192f; --ketchup-ink:#ffffff; --mustard:#ffc629; --mustard-ink:#2a1a00; --brown:#6b2a12;
+  --soft-red:#3b1418; --soft-yel:#3a2c0c; --soft-grn:#1c2e1d; --soft-pur:#2c1d36; --soft-brn:#33231a; --soft-blu:#17262f;
+  --ok:#5fd38a; --shadow:0 10px 30px rgba(0,0,0,.55);
+  --f-display:"Lilita One", "Arial Black", system-ui, sans-serif;
   --f-body:"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --r:16px;
+  --r:16px; color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#16120f; --surface:#211c18; --ink:#f6efe8; --muted:#b3a79c; --line:#352d27;
-  --ketchup:#ef4f40; --ketchup-ink:#ffffff; --mustard:#f6bd3a; --mustard-ink:#2b1f00;
-  --soft-red:#3a1f1b; --soft-yel:#3a3018; --soft-grn:#1d3122; --soft-pur:#2e2338; --soft-brn:#33271d; --soft-blu:#1c2b36;
-  --ok:#4cc27e; --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#16120f; --surface:#211c18; --ink:#f6efe8; --muted:#b3a79c; --line:#352d27;
-  --ketchup:#ef4f40; --ketchup-ink:#ffffff; --mustard:#f6bd3a; --mustard-ink:#2b1f00;
-  --soft-red:#3a1f1b; --soft-yel:#3a3018; --soft-grn:#1d3122; --soft-pur:#2e2338; --soft-brn:#33271d; --soft-blu:#1c2b36;
-  --ok:#4cc27e; --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark}
-
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent}
@@ -207,24 +199,90 @@ textarea,.field input{width:100%;font:inherit;color:var(--ink);background:var(--
 .bump{animation:pop .3s}
 @media (prefers-reduced-motion:reduce){.bump{animation:none}.tile .ic{transition:none}}
 @media (min-width:560px){#menu.grid{grid-template-columns:repeat(3,1fr)}}
+/* v3: identidade Nik */
+.demo{background:var(--mustard);color:var(--mustard-ink)}
+.hero{background:radial-gradient(120% 90% at 15% 0%, #3a0d13 0%, var(--bg) 60%);padding-block:16px 6px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.hero>.wrap{min-width:0;width:100%}
+.hero-in{display:flex;gap:14px;align-items:center}
+.brandlogo{width:96px;height:auto;flex:none;border-radius:18px;filter:drop-shadow(0 6px 18px rgba(255,198,41,.25))}
+.hero-txt{min-width:0;display:grid;gap:3px}
+.hero h1{font-family:var(--f-display);font-weight:400;font-size:clamp(30px,8.5vw,40px);line-height:1;margin:0;color:var(--ink);letter-spacing:.01em}
+.sub{margin:0;color:var(--muted);font-size:13px}
+.gstars{color:var(--ink);text-decoration:none;font-size:13px}
+.gstars .st{color:var(--mustard);letter-spacing:1px}
+.status{margin:2px 0 0;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.status.open .dot{background:var(--ok);box-shadow:0 0 0 4px rgba(95,211,138,.18)}
+.status.open{color:var(--ok)}
+.status.closed{color:#ff8a8a}
+.status.closed .dot{background:#ff6b6b}
+.actions{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px}
+.btn{display:grid;place-items:center;text-align:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 6px;font-weight:700;font-size:13px;text-decoration:none;line-height:1.15}
+.btn.primary{background:var(--ketchup);border-color:var(--ketchup);color:var(--ketchup-ink);font-size:14px}
+.reviews{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:2px}
+.reviews::-webkit-scrollbar{display:none}
+.rev{flex:0 0 78%;max-width:300px;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:4px;font-size:13px}
+.rev q{quotes:"“" "”";color:var(--ink)}
+.rev .who2{color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:6px}
+.rev .who2 b{color:var(--mustard);font-weight:700;letter-spacing:1px}
+.modebar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:2px 8px}
+.modebar .mode{flex:1;max-width:280px}
+.modebar .mode button{padding:8px;font-size:13px}
+.modebar .mode small{display:none}
+.min{color:var(--muted);font-size:12px;font-weight:600;text-align:right}
+.mode button[aria-pressed="true"]{background:var(--mustard);color:var(--mustard-ink)}
+.view button[aria-pressed="true"]{background:var(--mustard);color:var(--mustard-ink)}
+.sect-title{font-family:var(--f-display);font-weight:400;letter-spacing:.01em}
+.ptitle,.sheet-head h2{font-family:var(--f-display);font-weight:400}
+.art{position:relative;overflow:hidden}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tile .ic{border-radius:50%}
+.tile .ic .art img{transform:scale(1.15)}
+.tile[aria-selected="true"] .ic{border-color:var(--mustard)}
+.chip.on{background:var(--mustard);border-color:var(--mustard);color:var(--mustard-ink)}
+.badge{background:var(--ketchup);color:#fff}
+.photo-note{position:absolute;right:6px;bottom:6px;font-size:9.5px;background:rgba(0,0,0,.55);color:#fff;border-radius:5px;padding:1px 5px}
+.info{padding-block:30px 140px;display:grid;gap:8px;color:var(--muted);font-size:13.5px}
+.info p{margin:0}
+.info .sect-title{color:var(--ink)}
+.hours{border-collapse:collapse;width:100%;max-width:340px;font-variant-numeric:tabular-nums}
+.hours td{padding:5px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;color:var(--ink)}
+.hours tr.today td{color:var(--mustard);font-weight:700}
+.fine{font-size:11.5px;opacity:.8}
+.cta.wa{background:#1f9d55}
+.toast{background:var(--mustard);color:var(--mustard-ink)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:var(--shadow)}
 </style>
 </head>
 <body>
 
-<div class="demo" role="note">Demonstração feita para apresentar à Nik Lanches. Nenhum pedido é enviado à loja.</div>
+<div class="demo" role="note">Demonstração para a Nik Lanches. Nenhum pedido é enviado à loja.</div>
 
-<header class="wrap top">
-  <div class="logo" aria-hidden="true">
-    <svg width="30" height="30" viewBox="0 0 64 64"><path d="M8 30c0-12 11-20 24-20s24 8 24 20z" fill="#f4b324"/><circle cx="22" cy="20" r="1.8" fill="#fff"/><circle cx="32" cy="16" r="1.8" fill="#fff"/><circle cx="42" cy="21" r="1.8" fill="#fff"/><rect x="6" y="33" width="52" height="8" rx="4" fill="#5b2d14"/><path d="M8 44h48l-4 10H12z" fill="#f4b324"/></svg>
+<header class="hero">
+  <div class="wrap hero-in">
+    <img class="brandlogo" src="img/logo.webp" alt="Logo Nik Hamburgueria" width="104" height="95">
+    <div class="hero-txt">
+      <h1>Nik Lanches</h1>
+      <p class="sub">Hamburgueria na Carobinha · Campo Grande, RJ</p>
+      <a class="gstars" href="https://www.google.com/maps/search/?api=1&amp;query=Nik+Lanches+carobinha+Rua+Carobinha+Campo+Grande+Rio+de+Janeiro" target="_blank" rel="noopener"><span class="st" aria-hidden="true">★★★★★</span> <b>4,8</b> · 193 avaliações no Google</a>
+      <p class="status" id="status"><span class="dot"></span><span id="statusTxt">Ter a dom, 16:30 às 23:45</span></p>
+    </div>
   </div>
-  <div class="who">
-    <h1>Nik Lanches</h1>
-    <p><b>★ 4,9</b> · Campo Grande · entregas a partir das 19h · mín. R$ 20</p>
+  <div class="wrap actions">
+    <button class="btn primary" id="goMenu">Ver cardápio e pedir</button>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Nik+Lanches+carobinha+Rua+Carobinha+Campo+Grande+Rio+de+Janeiro" target="_blank" rel="noopener">Como chegar</a>
+    <a class="btn" href="https://www.instagram.com/niklanches1/" target="_blank" rel="noopener">Instagram</a>
   </div>
-  <div class="mode" role="group" aria-label="Como você quer receber">
-    <button aria-pressed="true" data-mode="entrega" title="Entrega em 30–45 min">Entrega</button>
-    <button aria-pressed="false" data-mode="retirada" title="Retirada em 30 min">Retirar</button>
+  <div class="wrap">
+    <div class="reviews" id="reviews" aria-label="Avaliações de clientes no Google"></div>
+  </div>
+  <div class="wrap modebar">
+    <div class="mode" role="group" aria-label="Como você quer receber">
+      <button aria-pressed="true" data-mode="entrega">Entrega <small>30–45 min</small></button>
+      <button aria-pressed="false" data-mode="retirada">Retirar <small>30 min</small></button>
+    </div>
+    <span class="min">Entrega 30–45 min<br>Pedido mínimo R$ 20</span>
   </div>
 </header>
 
@@ -250,9 +308,14 @@ textarea,.field input{width:100%;font:inherit;color:var(--ink);background:var(--
   <div id="menu" class="grid"></div>
   <p class="empty" id="empty" hidden>Nada encontrado. Tente outra palavra.</p>
   <div class="pager" id="pager"></div>
-  <footer>
-    <span>R. Carobinha, Tv. L dos Santos, 22, Qd 78 · Campo Grande, Rio de Janeiro/RJ</span>
-    <span>Pedido finalizado pelo WhatsApp da loja. Pagamento na entrega ou por Pix.</span>
+  <footer class="info">
+    <h2 class="sect-title">Onde estamos</h2>
+    <p>R. Carobinha, Qd 78, Lt 22 · Campo Grande, Rio de Janeiro/RJ · CEP 23097-600</p>
+    <table class="hours" aria-label="Horário de funcionamento">
+      <tbody id="hoursBody"></tbody>
+    </table>
+    <p>Balcão a partir das 16:30. Entregas a partir das 19h. Delivery e retirada. Ambiente familiar, desde 2015.</p>
+    <p class="fine">Fotos meramente ilustrativas (Unsplash). Avaliações: trechos de comentários públicos no Google.</p>
   </footer>
 </main>
 
@@ -402,7 +465,20 @@ CATS.forEach(c=>c.items = c.items.map((a,i)=>{
 const brl = v => "R$ " + v.toFixed(2).replace(".",",");
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
-const art = (c,extra="") => `<div class="art ${c.c} ${extra}" aria-hidden="true">${ICON[c.icon]}</div>`;
+// Fotos ilustrativas (Unsplash) por categoria, com algumas trocas por item
+const PHOTO_CAT = {destaques:"burger",combos:"combo",trio:"fries",hamb:"burger",artesanal:"artesanal",batata:"fries",brotinho:"pizza",acai:"acai",sucos:"juice",vitaminas:"shake",bebidas:"soda",molhos:"sauce",sobremesas:"pudim",sorvetes:"icecream",doces:"candy"};
+function photoOf(x){
+  const it = x.cat ? x : null, c = it ? it.cat : x;
+  if(it){
+    const t=(it.name+" "+it.desc).toLowerCase();
+    if(c.id==="hamb" && (/[2-4] hamb|pancad/.test(t))) return "double";
+    if(/misto|sanduíche natural/.test(t)) return "sandwich";
+    if(c.id==="sucos"||/suco|limoneto/.test(t)) return "juice";
+  }
+  return PHOTO_CAT[c.id]||null;
+}
+const art = (x,extra="") => { const c=x.cat||x, ph=photoOf(x);
+  return `<div class="art ${c.c} ${extra}" aria-hidden="true">${ph?`<img src="img/${ph}.webp" alt="" loading="lazy" decoding="async">`:ICON[c.icon]}</div>`; };
 
 // estado
 let cart = [], mode = "entrega", pay = "Pix";
@@ -427,7 +503,7 @@ try{ view = localStorage.getItem("nik-view")||"grid"; }catch(e){}
 function priceHTML(it){ return `<span class="price">${it.from?'<span class="from">a partir de</span>':''}${brl(it.price)}</span>`; }
 function cardHTML(it, showCat){
   const n=qtyOf(it.id);
-  return `<div class="card"><button class="open" data-id="${it.id}"><div class="ph">${art(it.cat)}${it.hot&&cur!=="destaques"?'<span class="badge">Top</span>':""}${showCat?`<span class="badge">${esc(it.cat.name)}</span>`:""}</div>
+  return `<div class="card"><button class="open" data-id="${it.id}"><div class="ph">${art(it)}${it.hot&&cur!=="destaques"?'<span class="badge">Top</span>':""}${showCat?`<span class="badge">${esc(it.cat.name)}</span>`:""}</div>
    <div class="bd"><h3>${esc(it.name)}</h3>${it.desc?`<p>${esc(it.desc)}</p>`:""}</div></button>
    <div class="ft">${priceHTML(it)}<button class="plus${n?" has":""}" data-add="${it.id}" aria-label="Adicionar ${esc(it.name)}">${n?n+"×":"+"}</button></div></div>`;
 }
@@ -460,7 +536,7 @@ function renderMenu(){
 function setTab(id){
   cur=id; filt=0; $("#q").value=""; renderRail(); renderMenu();
   const t=document.querySelector(`.tile[data-tab="${id}"]`); if(t) t.scrollIntoView({inline:"center",block:"nearest"});
-  const nav=document.querySelector(".nav"); if(nav.getBoundingClientRect().top<=parseFloat(getComputedStyle(nav).top)+1) window.scrollTo({top:document.querySelector(".top").offsetHeight+document.querySelector(".demo").offsetHeight});
+  const nav=document.querySelector(".nav"); if(nav.getBoundingClientRect().top<=parseFloat(getComputedStyle(nav).top)+1) window.scrollTo({top:document.querySelector(".hero").offsetHeight+document.querySelector(".demo").offsetHeight});
 }
 function renderBar(){
   const n=cart.reduce((s,l)=>s+l.qty,0);
@@ -487,7 +563,7 @@ function openItem(id){
   const extras = isBurger ? `<div class="group"><h4>Que tal completar?</h4>${EXTRAS_BURGER.map(([eid,label])=>`<label class="opt"><input type="checkbox" name="extra" value="${eid}"><span>${esc(label)}</span><span class="price">+ ${brl(ITEMS[eid].price)}</span></label>`).join("")}</div>`:"";
   openSheet(`<div class="sheet-head"><span></span><button class="x" data-close aria-label="Fechar">✕</button></div>
    <div class="sheet-scroll">
-     <div class="hero-art">${art(it.cat)}</div>
+     <div class="hero-art">${art(it)}</div>
      <h2 class="ptitle">${esc(it.name)}</h2>
      ${it.desc?`<p class="pdesc">${esc(it.desc)}</p>`:""}
      ${opts}${extras}
@@ -529,7 +605,7 @@ function cartHTML(){
     ${cart.map((l,i)=>{const it=ITEMS[l.id];return `<div class="line"><h5>${esc(it.name)}</h5><span class="price">${brl(lineTotal(l))}</span>
       ${(l.opt||l.obs)?`<span class="meta">${esc([l.opt,l.obs].filter(Boolean).join(" · "))}</span>`:""}
       <div class="ctrl"><div class="qty"><button data-dec="${i}" aria-label="Menos">−</button><output>${l.qty}</output><button data-inc="${i}" aria-label="Mais">+</button></div><span class="meta" style="grid-column:auto">${brl(l.unit)} cada</span></div></div>`}).join("")}
-    <div class="group"><h4>Peça também</h4><div class="upsell">${sug.slice(0,5).map(id=>{const it=ITEMS[id];return `<button data-quick="${id}"><span class="mini">${art(it.cat)}</span>${esc(it.name)} · ${brl(it.price)}</button>`}).join("")}</div></div>
+    <div class="group"><h4>Peça também</h4><div class="upsell">${sug.slice(0,5).map(id=>{const it=ITEMS[id];return `<button data-quick="${id}"><span class="mini">${art(it)}</span>${esc(it.name)} · ${brl(it.price)}</button>`}).join("")}</div></div>
     <div class="sum">
       <div><span>Subtotal</span><span class="price">${brl(sub)}</span></div>
       <div><span>${mode==="entrega"?"Taxa de entrega":"Retirada na loja"}</span><span>${mode==="entrega"?"combinada no WhatsApp":"grátis"}</span></div>
@@ -592,7 +668,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.dec!==undefined){ const l=cart[+t.dataset.dec]; l.qty--; if(!l.qty) cart.splice(+t.dataset.dec,1); refresh(); openCart(); return; }
   if(t.dataset.quick){ const it=ITEMS[t.dataset.quick]; if(it.opts||it.ask){ openItem(it.id); return; } addLine(it.id,1,it.price,"",""); refresh(); openCart(); toast(`${it.name} adicionado`); return; }
   if(t.id==="toCheckout"){ openCheckout(); return; }
-  if(t.dataset.mode){ mode=t.dataset.mode; document.querySelectorAll(".top [data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode)); save(); if(!$("#scrim").hidden) openCheckout(); return; }
+  if(t.dataset.mode){ mode=t.dataset.mode; document.querySelectorAll(".hero [data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode)); save(); if(!$("#scrim").hidden) openCheckout(); return; }
   if(t.dataset.pay){ pay=t.dataset.pay; openCheckout(); return; }
   if(t.id==="send"){
     const err=$("#err"); const miss=[];
@@ -613,7 +689,31 @@ $("#main").addEventListener("touchend",e=>{ const dx=e.changedTouches[0].clientX
   if($("#q").value.trim()||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6) return;
   const i=TABS.findIndex(t=>t.id===cur), n=TABS[i+(dx<0?1:-1)]; if(n) setTab(n.id); },{passive:true});
 
-document.querySelectorAll(".top [data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+// avaliações públicas do Google (trechos)
+const REVIEWS=[
+ ["Uns dos melhores lanches que já provei. O Pancadão é muito bom, fora que é rápido.","Isaac F."],
+ ["Salgados da melhor qualidade, sequinhos, quentinhos e com embalagem própria para não esfriar.","Leila R."],
+ ["As pessoas são super simpáticas, a entrega hiper rápida, além da comida ser maravilhosa!","Hellen C."],
+ ["Lugar ótimo para fazer seu lanche, ambiente limpo e organizado e bom atendimento.","Binho"],
+ ["Morei na Carobinha por 2 anos e sempre pedia. Hoje, em outra cidade, sinto saudade dos lanches.","Rennatha A."],
+ ["Muito bom!! Lanche de qualidade!!","Victor F."]];
+$("#reviews").innerHTML=REVIEWS.map(([t,n])=>`<figure class="rev" style="margin:0"><q>${esc(t)}</q><figcaption class="who2"><span>${esc(n)} · Google</span><b aria-label="5 estrelas">★★★★★</b></figcaption></figure>`).join("");
+
+// horário (Google): ter a dom 16:30–23:45, entregas a partir das 19h, segunda fechado
+const DAYS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+function nowRio(){ const f=new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const g=k=>f.find(p=>p.type===k).value; return {d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")), m:(+g("hour")%24)*60+ +g("minute")}; }
+function renderStatus(){
+  const {d,m}=nowRio(), O=16*60+30, D=19*60, C=23*60+45, st=$("#status"), tx=$("#statusTxt");
+  st.classList.remove("open","closed");
+  if(d!==1 && m>=O && m<C){ st.classList.add("open"); tx.textContent = m<D ? "Aberto agora · entregas a partir das 19h" : "Aberto agora · entregando até 23:45"; }
+  else { st.classList.add("closed"); const today = d!==1 && m<O; tx.textContent = today ? "Fechado · abre hoje às 16:30" : (d===0||d===1 ? "Fechado · abre terça às 16:30" : "Fechado · abre amanhã às 16:30"); }
+  $("#hoursBody").innerHTML=[2,3,4,5,6,0,1].map(i=>`<tr class="${i===d?"today":""}"><td>${DAYS[i]}</td><td>${i===1?"Fechado":"16:30 – 23:45"}</td></tr>`).join("");
+}
+renderStatus(); setInterval(renderStatus,60000);
+$("#goMenu").addEventListener("click",()=>{ $(".nav").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}); });
+
+document.querySelectorAll(".hero [data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
 renderRail(); refresh();
 </script>
 
